@@ -26,6 +26,17 @@ export const PRODUCT_VARIANTS = [
   'MIX ENERGY 240 G',
 ];
 
+export const PDV_LIST = [
+  'Confiserie de bonheur',
+  'Sup M',
+  'Well',
+  'Belle Vue +',
+  'Trio canastel',
+  'Trio Maraval',
+  'Khaweja Centre',
+  'Khoudja',
+];
+
 interface FormData {
   firstName: string;
   lastName: string;
@@ -50,7 +61,7 @@ export default function RegistrationForm({ onComplete }: { onComplete: (data: Fo
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.nomPdv || formData.nomPdv.trim() === '') {
-      alert("Le nom du point de vente est obligatoire pour la gestion des stocks.");
+      alert("Veuillez sélectionner un point de vente.");
       return;
     }
     if (!formData.productsPurchased || formData.productsPurchased < 1) {
@@ -60,7 +71,7 @@ export default function RegistrationForm({ onComplete }: { onComplete: (data: Fo
     onComplete(formData);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -179,15 +190,26 @@ export default function RegistrationForm({ onComplete }: { onComplete: (data: Fo
           <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem', color: 'var(--text-secondary)', fontWeight: 'bold' }}>
             Nom du point de vente *
           </label>
-          <input
+          <select
             required
-            type="text"
             name="nomPdv"
             value={formData.nomPdv}
             onChange={handleChange}
-            placeholder="Ex: Carrefour Market"
-            style={inputStyle}
-          />
+            style={{
+              ...inputStyle,
+              cursor: 'pointer',
+              color: formData.nomPdv ? 'white' : 'var(--text-secondary)',
+            }}
+          >
+            <option value="" disabled style={{ background: '#1e1b4b', color: '#9ca3af' }}>
+              -- Sélectionnez un point de vente --
+            </option>
+            {PDV_LIST.map((pdv) => (
+              <option key={pdv} value={pdv} style={{ background: '#1e1b4b', color: 'white' }}>
+                {pdv}
+              </option>
+            ))}
+          </select>
         </div>
         <button
           type="submit"

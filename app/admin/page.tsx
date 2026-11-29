@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { PDV_LIST } from '@/components/RegistrationForm';
 
 interface Participant {
     id: string;
@@ -110,9 +111,10 @@ export default function AdminDashboard() {
     };
 
     // Derived State for Filtering
-    const availablePdvs = Array.from(new Set(
-        participants.map(p => p.nom_pdv).filter(Boolean)
-    )).sort();
+    const availablePdvs = Array.from(new Set([
+        ...PDV_LIST,
+        ...participants.map(p => p.nom_pdv).filter(Boolean)
+    ])).sort();
 
     const filteredParticipants = selectedPdv === 'Tous'
         ? participants
