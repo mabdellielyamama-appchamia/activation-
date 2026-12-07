@@ -35,6 +35,10 @@ export const PDV_LIST = [
   'Trio Maraval',
   'Khaweja Centre',
   'Khoudja',
+  'AZ oran',
+  'Yassir bbz',
+  'Casa bordj el kifan',
+  'El waha café chergui',
 ];
 
 interface FormData {
