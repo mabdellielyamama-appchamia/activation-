@@ -40,6 +40,9 @@ export const PDV_LIST = [
   'Casa bordj el kifan',
   'El waha café chergui',
   'Duo market',
+  'rawnak',
+  'kemouche',
+  'four weeks',
 ];
 
 interface FormData {
