@@ -43,6 +43,7 @@ export const PDV_LIST = [
   'rawnak',
   'kemouche',
   'four weeks',
+  'Rahma Usto',
 ];
 
 interface FormData {
