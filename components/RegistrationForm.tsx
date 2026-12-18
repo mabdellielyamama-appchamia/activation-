@@ -44,6 +44,7 @@ export const PDV_LIST = [
   'kemouche',
   'four weeks',
   'Rahma Usto',
+  'FPA tombola',
 ];
 
 interface FormData {
